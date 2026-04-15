@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Portfolio Hero and About Section</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              colors: {
+                "primary": "#f97415",
+                "background-light": "#f8f7f5",
+                "background-dark": "#23170f", // Provided config
+                "slate-950": "#020617", // Overriding for specific requested dark shade
+                "surface-dark": "#2d1f16", // A slightly lighter shade for cards
+              },
+              fontFamily: {
+                "display": ["Inter", "sans-serif"]
+              },
+              borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+              backgroundImage: {
+                'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
+              }
+            },
+          },
+        }
+      </script>
+<style>
+        /* Custom utilities for glassmorphism and subtle animations */
+        .glass-nav {
+            background: rgba(35, 23, 15, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(249, 116, 21, 0.1);
+        }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .mesh-gradient {
+            background-color: #23170f;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(249, 116, 21, 0.15) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(249, 116, 21, 0.1) 0px, transparent 50%);
+        }
+        
+        .text-gradient {
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-image: linear-gradient(to right, #f97415, #fbbf24);
+        }
+    </style>
+</head>
+<body class="font-display bg-background-light dark:bg-background-dark text-slate-800 dark:text-slate-200 antialiased selection:bg-primary selection:text-white">
+<!-- Sticky Navbar -->
+<nav class="fixed top-0 w-full z-50 glass-nav transition-all duration-300">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex justify-between items-center h-20">
+<!-- Logo -->
+<div class="flex-shrink-0 flex items-center">
+<a class="text-2xl font-bold tracking-tighter text-white" href="#">
+<span class="text-primary">&lt;</span>Alex<span class="text-primary">/&gt;</span>
+</a>
+</div>
+<!-- Desktop Menu -->
+<div class="hidden md:flex space-x-8 items-center">
+<a class="text-sm font-medium text-slate-300 hover:text-primary transition-colors" href="#home">Home</a>
+<a class="text-sm font-medium text-slate-300 hover:text-primary transition-colors" href="#about">About</a>
+<a class="text-sm font-medium text-slate-300 hover:text-primary transition-colors" href="#projects">Projects</a>
+<a class="text-sm font-medium text-slate-300 hover:text-primary transition-colors" href="#contact">Contact</a>
+</div>
+<!-- CTA Button -->
+<div class="hidden md:flex">
+<a class="inline-flex items-center px-5 py-2.5 border border-transparent text-sm font-medium rounded-full shadow-sm text-white bg-primary hover:bg-orange-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary transition-all shadow-lg shadow-primary/20" href="#">
+                        Download CV
+                        <span class="material-icons text-sm ml-2">download</span>
+</a>
+</div>
+<!-- Mobile menu button -->
+<div class="md:hidden flex items-center">
+<button class="text-gray-300 hover:text-white focus:outline-none" type="button">
+<span class="material-icons">menu</span>
+</button>
+</div>
+</div>
+</div>
+</nav>
+<!-- Main Content Wrapper with Background Mesh -->
+<div class="mesh-gradient min-h-screen relative overflow-hidden">
+<!-- Decorative blobs -->
+<div class="absolute top-20 left-10 w-72 h-72 bg-primary/10 rounded-full mix-blend-screen filter blur-3xl opacity-30 animate-blob"></div>
+<div class="absolute top-40 right-10 w-72 h-72 bg-amber-500/10 rounded-full mix-blend-screen filter blur-3xl opacity-30 animate-blob animation-delay-2000"></div>
+<!-- Hero Section -->
+<section class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto" id="home">
+<div class="flex flex-col-reverse lg:flex-row items-center justify-between gap-12 lg:gap-20">
+<!-- Hero Text Content -->
+<div class="flex-1 text-center lg:text-left z-10">
+<div class="inline-flex items-center px-3 py-1 rounded-full border border-primary/30 bg-primary/10 text-primary text-xs font-semibold uppercase tracking-wide mb-6">
+<span class="w-2 h-2 rounded-full bg-primary mr-2 animate-pulse"></span>
+                        Available for hire
+                    </div>
+<h1 class="text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-white mb-6">
+                        Hi, I'm Alex <span class="inline-block animate-bounce origin-bottom">👋</span>
+<br/>
+<span class="text-gradient">Fullstack Dev.</span>
+</h1>
+<p class="mt-4 text-xl text-slate-400 max-w-2xl mx-auto lg:mx-0 font-light leading-relaxed">
+                        I craft scalable web applications with clean code and modern design. Transforming complex problems into intuitive digital experiences.
+                    </p>
+<div class="mt-10 flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+<a class="inline-flex justify-center items-center px-8 py-3.5 border border-transparent text-base font-medium rounded-lg text-white bg-gradient-to-r from-primary to-orange-600 hover:from-orange-600 hover:to-primary shadow-lg shadow-orange-500/30 transition-all duration-300 transform hover:-translate-y-1" href="#projects">
+                            View My Work
+                        </a>
+<a class="inline-flex justify-center items-center px-8 py-3.5 border border-slate-700 hover:border-primary/50 text-base font-medium rounded-lg text-slate-300 bg-transparent hover:bg-primary/5 hover:text-white transition-all duration-300" href="#contact">
+                            Contact Me
+                        </a>
+</div>
+<!-- Tech Stack Icons Mini-bar -->
+<div class="mt-12 pt-8 border-t border-slate-800/50 flex flex-col sm:flex-row items-center gap-6 justify-center lg:justify-start">
+<span class="text-sm text-slate-500 font-medium uppercase tracking-wider">Tech Stack:</span>
+<div class="flex gap-6 grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all duration-500">
+<!-- Icons represented by text/material icons for simplicity in this output, normally these would be SVGs -->
+<span class="material-icons text-3xl text-[#61DAFB]" title="React">code</span>
+<span class="material-icons text-3xl text-white" title="Next.js">layers</span>
+<span class="material-icons text-3xl text-[#3C873A]" title="Node.js">dns</span>
+<span class="material-icons text-3xl text-[#38B2AC]" title="Tailwind">brush</span>
+</div>
+</div>
+</div>
+<!-- Hero Image -->
+<div class="flex-1 relative z-10 flex justify-center lg:justify-end">
+<div class="relative w-72 h-72 sm:w-96 sm:h-96">
+<!-- Glowing ring -->
+<div class="absolute inset-0 rounded-full bg-gradient-to-tr from-primary to-amber-400 blur-2xl opacity-40 animate-pulse"></div>
+<!-- Border ring -->
+<div class="absolute inset-0 rounded-full border-2 border-primary/30 rotate-12"></div>
+<div class="absolute inset-0 rounded-full border-2 border-primary/20 -rotate-6 scale-105"></div>
+<!-- Profile Image Container -->
+<div class="relative w-full h-full rounded-full overflow-hidden border-4 border-background-dark shadow-2xl">
+<img alt="Smiling professional developer portrait" class="w-full h-full object-cover transform hover:scale-110 transition-transform duration-700" data-alt="Professional portrait of a developer" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAWNPd0OXV_TNRKriITzNN8217le3uCnN8oBJhSRzqnVzKHg41GulE8CetNzqa8bPN9V1yfFKBgU2hWuW6FPPEuWGO7K5SUFdjCicLYc1d-KgdPwI-x-yyRSE6iGCHVIjwyMB-i5CqS7reBHQKLReZk3wyVyACkc1d1N0SuoQK8_n9xsTJmmH9W921xpTgMiJqtCBsV2R3fKJEMuPnX1QFyC7JJ1UFZkdIFEIfRxg1bwTXSkOA8LLQMm0uiOetpiw_f7Dh0Z5_2UZIP"/>
+</div>
+<!-- Floating Badge -->
+<div class="absolute -bottom-4 -left-4 glass-card px-4 py-3 rounded-xl flex items-center gap-3 shadow-xl animate-bounce" style="animation-duration: 3s;">
+<div class="bg-green-500/20 p-2 rounded-full">
+<span class="material-icons text-green-500 text-sm">check_circle</span>
+</div>
+<div>
+<p class="text-xs text-slate-400">Status</p>
+<p class="text-sm font-bold text-white">Open to Work</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- About Section -->
+<section class="relative py-24 bg-black/20 backdrop-blur-sm" id="about">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<!-- Section Header -->
+<div class="text-center mb-16">
+<h2 class="text-3xl sm:text-4xl font-bold text-white mb-4">
+                        About <span class="text-primary border-b-4 border-primary/20">Me</span>
+</h2>
+<p class="text-slate-400 max-w-2xl mx-auto">
+                        Get to know the person behind the code.
+                    </p>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+<!-- Left Column: Bio Text -->
+<div class="space-y-6">
+<h3 class="text-2xl font-semibold text-white">
+                            I'm a passionate developer based in <span class="text-primary">San Francisco</span>
+</h3>
+<p class="text-slate-400 leading-relaxed text-lg">
+                            My journey in web development started 5 years ago when I decided to customize a simple WordPress theme. That curiosity quickly turned into a passion for building software from scratch.
+                        </p>
+<p class="text-slate-400 leading-relaxed text-lg">
+                            Today, I specialize in the MERN stack and Next.js, creating responsive, accessible, and performant web applications. I believe that great code is not just about function, but also about clarity and maintainability.
+                        </p>
+<p class="text-slate-400 leading-relaxed text-lg">
+                            When I'm not coding, you can find me hiking the trails, brewing artisanal coffee, or contributing to open-source projects.
+                        </p>
+<div class="pt-4">
+<a class="group inline-flex items-center text-primary font-semibold hover:text-orange-400 transition-colors" href="#">
+                                Read more about my journey
+                                <span class="material-icons ml-1 text-sm transform group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</a>
+</div>
+</div>
+<!-- Right Column: Glassmorphism Stat Card -->
+<div class="relative">
+<!-- Background decoration behind card -->
+<div class="absolute -inset-1 bg-gradient-to-r from-primary to-purple-600 rounded-2xl blur opacity-20"></div>
+<div class="glass-card relative rounded-2xl p-8 sm:p-10 hover:border-primary/30 transition-colors duration-300">
+<div class="grid grid-cols-2 gap-8">
+<!-- Stat Item 1 -->
+<div class="space-y-2">
+<div class="flex items-center gap-2 text-primary">
+<span class="material-icons">work_history</span>
+<span class="text-sm font-medium uppercase tracking-wider text-slate-500">Experience</span>
+</div>
+<p class="text-4xl font-bold text-white">05<span class="text-primary text-2xl">+</span></p>
+<p class="text-sm text-slate-400">Years Working</p>
+</div>
+<!-- Stat Item 2 -->
+<div class="space-y-2">
+<div class="flex items-center gap-2 text-primary">
+<span class="material-icons">folder_special</span>
+<span class="text-sm font-medium uppercase tracking-wider text-slate-500">Projects</span>
+</div>
+<p class="text-4xl font-bold text-white">50<span class="text-primary text-2xl">+</span></p>
+<p class="text-sm text-slate-400">Completed</p>
+</div>
+<!-- Stat Item 3 -->
+<div class="space-y-2">
+<div class="flex items-center gap-2 text-primary">
+<span class="material-icons">groups</span>
+<span class="text-sm font-medium uppercase tracking-wider text-slate-500">Clients</span>
+</div>
+<p class="text-4xl font-bold text-white">30<span class="text-primary text-2xl">+</span></p>
+<p class="text-sm text-slate-400">Satisfied</p>
+</div>
+<!-- Stat Item 4 -->
+<div class="space-y-2">
+<div class="flex items-center gap-2 text-primary">
+<span class="material-icons">coffee</span>
+<span class="text-sm font-medium uppercase tracking-wider text-slate-500">Coffee</span>
+</div>
+<p class="text-4xl font-bold text-white">∞<span class="text-primary text-2xl"></span></p>
+<p class="text-sm text-slate-400">Cups Consumed</p>
+</div>
+</div>
+<div class="mt-8 pt-8 border-t border-slate-700/50">
+<div class="flex items-center justify-between">
+<div class="flex -space-x-3 overflow-hidden">
+<img alt="Client Avatar 1" class="inline-block h-8 w-8 rounded-full ring-2 ring-background-dark" data-alt="Client avatar small" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDgU2yZxzkm-Lx0Jt-3QzkN6rajpbmoutKsZtT7RnBayE8Awshsza0mWUnN-iYq51wWQ4IMpOaGYSUd6BZOj7bvyxuGoyBr0o4BCvK_acLecXAIbj4d0QKAJSzLnH_SWMhiHiDHfakMfpJsVNIIuj490WTXwfraYyu0lqG96W4tNf6QIZqBYPQELd8T4-52aqUAGQp_pkNXglT2TMBctEfVOUi_Ui25cse5RanPVR7xWn-3_KNjicsnmKO2P6xc7X_LbYIaZVXjJx8u"/>
+<img alt="Client Avatar 2" class="inline-block h-8 w-8 rounded-full ring-2 ring-background-dark" data-alt="Client avatar small" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBDD1RKS-wJvIxkpUFe4VH7o9qEoo04Q8m5I07W29FIncu_z1z2AvJ5T5qLPh02s8QCjQjAe3fcWBBst3vWd16EHkQY83qOTWZJAYAtIPr6n0UmMVYEi8BpSX78a0en7dEMuFr0a3zUfkIxWo7L9mAoT8ozWp20fwHqgt9iKdyi67pVgahVVrnKiPdM0ECjKxOyyjcxFUsO51RPIn9jgIczn5s1wSTHb9OIWeBcRHVMjr-NXDePzKwYs842gaEluEXm-LjBO2V-8ZwA"/>
+<img alt="Client Avatar 3" class="inline-block h-8 w-8 rounded-full ring-2 ring-background-dark" data-alt="Client avatar small" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC2mE6FoU1GiV4kuS8GtlhCSzbZ4Ycjy3nNbW7QEdJkxcf4esgRouR7jEFfVW3CIgd3FqrAziplirGEMZ-L2ga6fwZvHeLfVHD9llmbpCU9ndbWXyYl5pLONgKjMhSq0qXje1TTxWyFW3V-dwEmu_nBdDOf0ssKheRvE8AN3I58p3wnDMYZdm9OxrfzN6pSIjRn4n3AmSSd1hEx7vZ8-OoLrdcyYFHhuG-AojB4sfhEOzV6Ci0K5iD_3gDRh0-LNRDlEunyfxQWL_GH"/>
+</div>
+<div class="text-right">
+<p class="text-xs text-slate-400">Recent collaborations</p>
+<div class="flex text-yellow-500 text-xs">
+<span class="material-icons" style="font-size: 14px;">star</span>
+<span class="material-icons" style="font-size: 14px;">star</span>
+<span class="material-icons" style="font-size: 14px;">star</span>
+<span class="material-icons" style="font-size: 14px;">star</span>
+<span class="material-icons" style="font-size: 14px;">star</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+</body></html>
